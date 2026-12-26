@@ -6,31 +6,45 @@ subtitle: "Publications, Working Papers & Conference Presentations"
 ## 📄 期刊論文 (Journal Publications)
 
 ::: {.callout-note icon=false}
-#### 機器學習於銷售預算之應用：一項方法論比較與教學案例
-張修瑋   (2025)  
+#### 名人執行長公開背書對供應鏈夥伴的影響
+吳元利、**張修瑋**、王泰昌 (2026)  
+中華會計學刊  
+`TSSCI · ✅ Accepted (2026/11/18) (Forthcoming) · 🏆 2025 台灣會計學會年會 Best Academic Paper Award`
+:::
+
+::: {.callout-note icon=false}
+#### Pricing the Blame: How Event Attribution Shapes Audit Fees in Corporate Groups
+余建緯、**張修瑋** (2026)  
 會計審計論叢  
-`✅ Accepted (2026/04/15) (Forthcoming)`
+`TSSCI · ✅ Accepted (2026/09/21) (Forthcoming) · 🏆 2025 台灣會計學會年會 Best Academic Paper Award`
 :::
 
 ::: {.callout-note icon=false}
-#### Environmental Externalities and Optimal Commodity Taxation Under ECSR
-Wu, T. C., **Chang, H. W.**, & Chang, C. J. (2026)  
-The Manchester School, 1-23 | DOI: [10.1111/manc.70046](http://dx.doi.org/10.1111/manc.70046){target="_blank"}  
-`SSCI IF 1.1 · 國科會經濟學門 B級· ABDC B-level`
+#### 機器學習於銷售預算之應用：一項方法論比較與教學案例
+**張修瑋** (2026)  
+會計審計論叢  
+`TSSCI · ✅ Accepted (2026/04/15) (Forthcoming)`
 :::
 
 ::: {.callout-note icon=false}
-#### The Choice of International Commodity Tax Principles Revisited
-Wu, T. C., Chang, C. J., & **Chang, H. W.** (2025)  
-Scottish Journal of Political Economy | DOI: [10.1111/sjpe.70038Digital Object Identifier (DOI)](https://doi.org/10.1111/sjpe.70038Digital Object Identifier (DOI)){target="_blank"}  
-`SCI IF 1.2 · SSCI · 國科會經濟學門 B+級· ABDC A-level`
+#### Environmental externalities and optimal commodity taxation under ECSR: Revisiting the origin-destination principle trade-off
+Wu, T.-C., **Chang, H.-W.**, & Chang, C.-J. (2026)  
+The Manchester School, 94(5), 524–546 | DOI: [10.1111/manc.70046](https://doi.org/10.1111/manc.70046){target="_blank"}  
+`SSCI IF 1.1 · 國科會經濟學門 B級 · ABDC B-level`
 :::
 
 ::: {.callout-note icon=false}
-#### Multinational upstream firm and commodity tax principle
-Wu, T. C., Chang, C. J., & **Chang, H. W.** (2025)  
-International Tax and Public Finance, 1-41 | DOI: [10.1007/s10797-025-09915-7](https://doi.org/10.1007/s10797-025-09915-7){target="_blank"}  
-`SCI IF 1.0 · SSCI · 國科會經濟學門 B+級· ABDC A-level`
+#### Multinational upstream firm and commodity tax principle under origin and destination principles
+Wu, T.-C., Chang, C.-J., & **Chang, H.-W.** (2026)  
+International Tax and Public Finance, 33(3), 902–942 | DOI: [10.1007/s10797-025-09915-7](https://doi.org/10.1007/s10797-025-09915-7){target="_blank"}  
+`SCI IF 1.0 · SSCI · 國科會經濟學門 B+級 · ABDC A-level`
+:::
+
+::: {.callout-note icon=false}
+#### The choice of international commodity tax principles revisited: The role of interest groups and foreign ownership
+Wu, T.-C., Chang, C.-J., & **Chang, H.-W.** (2026)  
+Scottish Journal of Political Economy, 73(2), e70038 | DOI: [10.1111/sjpe.70038](https://doi.org/10.1111/sjpe.70038){target="_blank"}  
+`SCI IF 1.2 · SSCI · 國科會經濟學門 B+級 · ABDC A-level`
 :::
 
 ::: {.callout-note icon=false}
@@ -44,7 +58,7 @@ Journal of Accounting Review, 80(1), 164-241 | DOI: [10.6552/JOAR.202501_(80).00
 #### Network externalities, trade costs, and the choice of commodity taxation principle
 Wu, T. C., Yen, C. T., & **Chang, H. W.** (2023)  
 International Tax and Public Finance, 30(5), 1203-1224 | DOI: [10.1007/s10797-022-09740-2](https://doi.org/10.1007/s10797-022-09740-2){target="_blank"}  
-`SCI IF 1.0 · SSCI · 國科會經濟學門 B+級· ABDC A-level`
+`SCI IF 1.0 · SSCI · 國科會經濟學門 B+級 · ABDC A-level`
 :::
 
 ---
@@ -55,20 +69,6 @@ International Tax and Public Finance, 30(5), 1203-1224 | DOI: [10.1007/s10797-02
 #### The Moderating Role of Corporate Governance under Tariff Shocks
 **Chang, H. W.**, Wang, T., & Liu, C. (2023)  
 Available at SSRN 4464559
-:::
-
-::: {.callout-warning icon=false}
-#### Pricing the Blame: How Event Attribution Shapes Audit Fees in Corporate Groups
-余建緯、**張修瑋 **  
-會計審計論叢 — 第二審 (Under Review)  
-`🏆 2025 台灣會計學會年會 Best Academic Paper Award`
-:::
-
-::: {.callout-warning icon=false}
-#### 名人執行長公開背書對供應鏈夥伴的影響
-吳元利、**張修瑋 **、王泰昌  
-中華會計學刊 — 第二審 (Under Review)  
-`🏆 2025 台灣會計學會年會 Best Academic Paper Award`
 :::
 
 ---

@@ -105,15 +105,16 @@ test("activities render as structured cards without exposing Quarto layout", () 
   assert.equal(grids[0].year, "2026");
   assert.deepEqual(JSON.parse(JSON.stringify(grids[0].events.slice(0, 2))), [
     {
-      date: "September 7",
-      venue: "會計研究發展基金會 · 年度專題演講",
-      topic: "從實證到科學化：AI 與數位報導下的會計教學與研究新方法",
-      slidesUrl: "https://drive.google.com/file/d/1xklABIX2ilOtJJYwhJ8bV4TBmjfzQEYW/view?usp=sharing"
+      date: "November 16",
+      venue: "崇越科技股份有限公司",
+      topic: "【企業AI內訓】：AI 工作力實作：從工作任務到 AI Use Case（完整任務交辦、模組化提示詞、企業文件處理及 AI 自動化工具開發與驗收，6 小時）",
+      handoutUrl: "https://drive.google.com/file/d/1R_uk6BXRSV_BFi4DrhHU1iFZQzHq1C4F/view?usp=drivesdk"
     },
     {
-      date: "August 29",
-      venue: "勤業眾信聯合會計師事務所 (Deloitte Taiwan)",
-      topic: "指導國立臺北大學會計學系學生（盧霈華、張郁佳、鄭兆璿、王力成、蔡宜芳）參加「2026 勤業眾信稅務達人挑戰賽」榮獲「達人軍」"
+      date: "November 9",
+      venue: "崇越科技股份有限公司",
+      topic: "【企業AI內訓】：Claude 入門與文件應用——原理、文件案例、操作授權與結果查證（Claude AI 工作力基礎課程，6 小時）",
+      handoutUrl: "https://drive.google.com/file/d/1jso7NQ4KCCv-DC8icH0JOCq2KXmCREuK/view?usp=drivesdk"
     }
   ]);
   assert.equal(sandbox.serializeActivityGrid(grids[0]), grids[0].originalSource);
@@ -270,8 +271,8 @@ test("publications page cards, working papers, and conferences parse and reconst
   const markdown = readFileSync(new URL("../../publications/index.md", import.meta.url), "utf8");
   const body = markdown.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n/, "");
   const model = sandbox.parsePublicationsPage(body);
-  assert.equal(model.journalPapers.length, 6);
-  assert.equal(model.workingPapers.length, 3);
+  assert.equal(model.journalPapers.length, 8);
+  assert.equal(model.workingPapers.length, 1);
   assert.equal(model.conferences.length, 6);
 
   const reconstructed = sandbox.serializePublicationsPage(model);

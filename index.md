@@ -208,7 +208,10 @@ Material Disclosure & Corporate Transparency
 
 | 日期 | 事件 |
 |------|------|
+| 2026/11 | <i class="bi bi-file-earmark-text text-primary"></i> 「名人執行長公開背書對供應鏈夥伴的影響」正式被《中華會計學刊》接受發表 |
+| 2026/11 | <i class="bi bi-lightbulb"></i> 受邀至崇越科技股份有限公司進行企業 AI 內訓（Claude 入門與文件應用、AI 工作力實作，共 12 小時） |
 | 2026/10 | <i class="bi bi-lightbulb"></i> 前往莎美娜上海昆山廠進行企業 AI 內訓（主題：企業 Agentic AI 的設計與實務） |
+| 2026/09 | <i class="bi bi-file-earmark-text text-primary"></i> 「Pricing the Blame: How Event Attribution Shapes Audit Fees in Corporate Groups」正式被《會計審計論叢》接受發表 |
 | 2026/08 | <i class="bi bi-award text-warning"></i> 指導臺北大學會計學系團隊參加「2026 勤業眾信稅務達人挑戰賽」榮獲「達人軍」殊榮 |
 | 2026/08 | <i class="bi bi-mic text-primary"></i> 中華會計學會：Google Sheets × 生成式 AI 教學研討會（給會計初學者的 AI 工具坊） |
 | 2026/08 | <i class="bi bi-lightbulb"></i> 受邀至莎美娜實業股份有限公司進行企業 AI 內訓 |

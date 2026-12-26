@@ -13,6 +13,26 @@ subtitle: "Invited Presentations & Latest News"
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-2}
+**November 16**
+:::
+::: {.g-col-12 .g-col-md-10}
+#### 崇越科技股份有限公司
+*【企業AI內訓】：AI 工作力實作：從工作任務到 AI Use Case（完整任務交辦、模組化提示詞、企業文件處理及 AI 自動化工具開發與驗收，6 小時）*
+
+[📄 講義下載 ↗](https://drive.google.com/file/d/1R_uk6BXRSV_BFi4DrhHU1iFZQzHq1C4F/view?usp=drivesdk){target="_blank" .activity-materials-link .activity-handout-link}
+:::
+
+::: {.g-col-12 .g-col-md-2}
+**November 9**
+:::
+::: {.g-col-12 .g-col-md-10}
+#### 崇越科技股份有限公司
+*【企業AI內訓】：Claude 入門與文件應用——原理、文件案例、操作授權與結果查證（Claude AI 工作力基礎課程，6 小時）*
+
+[📄 講義下載 ↗](https://drive.google.com/file/d/1jso7NQ4KCCv-DC8icH0JOCq2KXmCREuK/view?usp=drivesdk){target="_blank" .activity-materials-link .activity-handout-link}
+:::
+
+::: {.g-col-12 .g-col-md-2}
 **October 14–16**
 :::
 ::: {.g-col-12 .g-col-md-10}
