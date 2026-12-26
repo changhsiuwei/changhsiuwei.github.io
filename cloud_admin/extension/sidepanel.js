@@ -860,19 +860,12 @@ function parseHomePage(body) {
         }
       }
     } else if (section === "honors") {
-      if (trimmed.startsWith("::: {.g-col-12 .g-col-md-5}")) {
-        curHonor = {
-          image: "images/deloitte-tax-challenge-2026.png",
-          pdfUrl: "assets/感謝狀-北大會計.pdf",
-          badge: "Deloitte 勤業眾信 · 產學榮譽（達人軍）",
-          title: "2026 勤業眾信稅務達人挑戰賽 · 榮獲「達人軍」",
-          desc: "茲感謝勤業眾信聯合會計師事務所（Deloitte Taiwan）稅務暨法律部門頒發感謝狀，致謝張修瑋老師帶領國立臺北大學會計學系優秀代表隊投入全國性稅務競賽，榮獲「達人軍」殊榮，肯定卓越之教學指導與產學培育成果。",
-          organizer: "勤業眾信聯合會計師事務所 (Deloitte Taiwan)",
-          signee: "許嘉銘 稅務暨法律部門營運長",
-          team: "國立臺北大學會計學系 代表隊（榮獲 達人軍）",
-          students: "盧霈華、張郁佳、鄭兆璿、王力成、蔡宜芳",
-          hidden: nextCardHidden
-        };
+      const indicatorMatch = trimmed.match(/data-bs-slide-to="(\d+)"[^>]*aria-label="([^"]*)"/);
+      if (indicatorMatch && honors[Number(indicatorMatch[1])]) {
+        honors[Number(indicatorMatch[1])].indicatorLabel = indicatorMatch[2];
+      }
+      if (trimmed.startsWith("::: {.g-col-12 .g-col-md-5}") || trimmed === '<div class="g-col-12 g-col-md-5">') {
+        curHonor = { image: "", alt: "", pdfUrl: "", badge: "", title: "", desc: "", organizer: "", signee: "", mentor: "", team: "", students: "", date: "", indicatorLabel: "", hidden: nextCardHidden };
         nextCardHidden = false;
         honors.push(curHonor);
         continue;
@@ -890,14 +883,19 @@ function parseHomePage(body) {
         if (titleMatch) curHonor.title = titleMatch[1].trim();
         const pMatch = trimmed.match(/<p[^>]*>([\s\S]*?)<\/p>/);
         if (pMatch) curHonor.desc = pMatch[1].trim();
+        else if (trimmed && !trimmed.startsWith("<") && curHonor.title && !curHonor.desc) curHonor.desc = trimmed;
         const orgMatch = trimmed.match(/<strong>頒發單位<\/strong>：(.*?)<\/div>/);
         if (orgMatch) curHonor.organizer = orgMatch[1].trim();
         const sigMatch = trimmed.match(/<strong>簽署長官<\/strong>：(.*?)<\/div>/);
         if (sigMatch) curHonor.signee = sigMatch[1].trim();
+        const mentorMatch = trimmed.match(/<strong>指導老師<\/strong>：(.*?)<\/div>/);
+        if (mentorMatch) curHonor.mentor = mentorMatch[1].trim();
         const teamMatch = trimmed.match(/<strong>指導團隊<\/strong>：(.*?)<\/div>/);
         if (teamMatch) curHonor.team = teamMatch[1].trim();
         const stuMatch = trimmed.match(/<strong>(?:指導學生|獲獎學生)<\/strong>：(.*?)<\/div>/);
         if (stuMatch) curHonor.students = stuMatch[1].trim();
+        const dateMatch = trimmed.match(/<strong>日期<\/strong>：(.*?)<\/div>/);
+        if (dateMatch) curHonor.date = dateMatch[1].trim();
       }
     } else if (section === "highlights") {
       if (trimmed.startsWith("|") && !trimmed.includes("---") && !trimmed.includes("日期")) {
@@ -966,49 +964,81 @@ function serializeHomePage(model, lineEnding = "\n") {
     return cardBlock;
   });
 
-  const honorBlocks = (model.honors || []).map((h) => {
-    const cardBlock = [
-      "::: {.grid}",
-      "",
-      "::: {.g-col-12 .g-col-md-5}",
-      `<div class="text-center p-2" style="background:#fff;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,0.05);">`,
-      `<a href="${h.image || "images/deloitte-tax-challenge-2026.png"}" target="_blank" title="點擊檢視高解析原圖">`,
-      `<img src="${h.image || "images/deloitte-tax-challenge-2026.png"}" alt="${h.alt || "2026 勤業眾信稅務達人挑戰賽感謝狀"}" class="img-fluid rounded" style="max-height:420px;width:auto;display:inline-block;">`,
-      `</a>`,
+  const honorItems = (model.honors || []).map((h, index) => {
+    const pdfBlock = h.pdfUrl ? [
       `<div style="margin-top:10px;">`,
-      `<a href="${h.pdfUrl || "assets/感謝狀-北大會計.pdf"}" target="_blank" class="btn btn-sm btn-outline-primary" style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">`,
+      `<a href="${h.pdfUrl}" target="_blank" class="btn btn-sm btn-outline-primary" style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">`,
       `  <i class="bi bi-file-earmark-pdf"></i> 下載 / 檢視原始 PDF 感謝狀 ↗`,
       `</a>`,
+      `</div>`
+    ] : [];
+    const detailRows = [
+      h.organizer ? `<div><strong>頒發單位</strong>：${h.organizer}</div>` : "",
+      h.signee ? `<div><strong>簽署長官</strong>：${h.signee}</div>` : "",
+      h.mentor ? `<div><strong>指導老師</strong>：${h.mentor}</div>` : "",
+      h.team ? `<div><strong>指導團隊</strong>：${h.team}</div>` : "",
+      h.students ? `<div><strong>指導學生</strong>：${h.students}</div>` : "",
+      h.date ? `<div><strong>日期</strong>：${h.date}</div>` : ""
+    ].filter(Boolean);
+    const itemBlock = [
+      `<div class="carousel-item${index === 0 ? " active" : ""}">`,
+      `<div class="grid">`,
+      ``,
+      `<div class="g-col-12 g-col-md-5">`,
+      `<div class="text-center p-2" style="background:#fff;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,0.05);">`,
+      `<a href="${h.image || ""}" target="_blank" title="點擊檢視高解析原圖">`,
+      `<img src="${h.image || ""}" alt="${h.alt || ""}" class="img-fluid rounded" style="max-height:420px;width:auto;display:inline-block;">`,
+      `</a>`,
+      ...pdfBlock,
       `</div>`,
       `</div>`,
-      ":::",
-      "",
-      `::: {.g-col-12 .g-col-md-7 style="display:flex;flex-direction:column;justify-content:center;"}`,
+      ``,
+      `<div class="g-col-12 g-col-md-7" style="display:flex;flex-direction:column;justify-content:center;">`,
       `<div class="card p-4 shadow-sm h-100 border-start border-warning border-4" style="background:#fffdfa;border-radius:12px;">`,
       `<div style="margin-bottom:8px;">`,
-      `  <span class="badge bg-primary" style="font-size:12px;padding:5px 10px;">${h.badge || "Deloitte 勤業眾信 · 產學榮譽（達人軍）"}</span>`,
+      `  <span class="badge bg-primary" style="font-size:12px;padding:5px 10px;">${h.badge || ""}</span>`,
       `</div>`,
-      `<h3 style="margin:4px 0 12px;font-size:20px;color:#001F3F;font-weight:700;">${h.title || "2026 勤業眾信稅務達人挑戰賽 · 榮獲「達人軍」"}</h3>`,
+      `<h3 style="margin:4px 0 12px;font-size:20px;color:#001F3F;font-weight:700;">${h.title || ""}</h3>`,
       `<p style="margin:0 0 14px;color:#475569;font-size:14px;line-height:1.6;">`,
-      `  ${h.desc || "茲感謝勤業眾信聯合會計師事務所（Deloitte Taiwan）稅務暨法律部門頒發感謝狀，致謝張修瑋老師帶領國立臺北大學會計學系優秀代表隊投入全國性稅務競賽，榮獲「達人軍」殊榮，肯定卓越之教學指導與產學培育成果。"}`,
+      `  ${h.desc || ""}`,
       `</p>`,
       `<div style="font-size:12px;color:#64748b;line-height:1.8;border-top:1px dashed #e2e8f0;padding-top:10px;">`,
-      `<div><strong>頒發單位</strong>：${h.organizer || "勤業眾信聯合會計師事務所 (Deloitte Taiwan)"}</div>`,
-      `<div><strong>簽署長官</strong>：${h.signee || "許嘉銘 稅務暨法律部門營運長"}</div>`,
-      `<div><strong>指導團隊</strong>：${h.team || "國立臺北大學會計學系 代表隊（榮獲 達人軍）"}</div>`,
-      `<div><strong>指導學生</strong>：${h.students || "盧霈華、張郁佳、鄭兆璿、王力成、蔡宜芳"}</div>`,
+      ...detailRows,
       `</div>`,
       `</div>`,
-      ":::",
-      "",
-      ":::"
+      `</div>`,
+      ``,
+      `</div>`,
+      `</div>`
     ].join(lineEnding);
-
     if (h.hidden) {
-      return `<!-- HWCMS-HIDDEN-CARD${lineEnding}${cardBlock}${lineEnding}-->`;
+      return `<!-- HWCMS-HIDDEN-CARD${lineEnding}${itemBlock}${lineEnding}-->`;
     }
-    return cardBlock;
+    return itemBlock;
   });
+
+  const honorCarousel = honorItems.length ? [
+    `<div id="honorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover">`,
+    `<div class="carousel-inner">`,
+    ``,
+    honorItems.join(`${lineEnding}${lineEnding}`),
+    `</div>`,
+    ``,
+    `<div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;">`,
+    `<button class="carousel-control-prev" type="button" data-bs-target="#honorCarousel" data-bs-slide="prev" aria-label="上一則" style="position:static;width:40px;height:40px;background-color:rgba(0,31,63,0.55);border-radius:50%;opacity:1;border:none;transform:none;">`,
+    `<span aria-hidden="true" style="color:#C9A227;font-size:24px;font-weight:700;line-height:40px;">‹</span>`,
+    `<span class="visually-hidden">上一則</span>`,
+    `</button>`,
+    `<div class="carousel-indicators" style="position:static;margin:0;">`,
+    ...(model.honors || []).map((h, index) => `<button type="button" data-bs-target="#honorCarousel" data-bs-slide-to="${index}"${index === 0 ? ' class="active" aria-current="true"' : ""} aria-label="${h.indicatorLabel || h.title || ""}" style="width:12px;height:12px;border-radius:50%;background-color:#001F3F;border:none;"></button>`),
+    `</div>`,
+    `<button class="carousel-control-next" type="button" data-bs-target="#honorCarousel" data-bs-slide="next" aria-label="下一則" style="position:static;width:40px;height:40px;background-color:rgba(0,31,63,0.55);border-radius:50%;opacity:1;border:none;transform:none;">`,
+    `<span aria-hidden="true" style="color:#C9A227;font-size:24px;font-weight:700;line-height:40px;">›</span>`,
+    `<span class="visually-hidden">下一則</span>`,
+    `</button>`,
+    `</div>`,
+    `</div>`
+  ].join(lineEnding) : "";
 
   const highlightRows = [
     "| 日期 | 事件 |",
@@ -1106,12 +1136,12 @@ function serializeHomePage(model, lineEnding = "\n") {
   }
 
   if (model.showHonors !== false) {
-    if (honorBlocks.length) {
+    if (honorItems.length) {
       sections.push(
         ``,
         `## 指導學生榮譽`,
         ``,
-        honorBlocks.join(`${lineEnding}${lineEnding}`)
+        honorCarousel
       );
     }
   } else {
@@ -1120,7 +1150,7 @@ function serializeHomePage(model, lineEnding = "\n") {
       `<!-- HWCMS-HIDDEN:honors`,
       `## 指導學生榮譽`,
       ``,
-      honorBlocks.join(`${lineEnding}${lineEnding}`),
+      honorCarousel,
       `-->`
     );
   }
